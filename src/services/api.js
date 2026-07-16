@@ -2,7 +2,7 @@
 // Single axios instance — add auth headers, error interceptors here
 
 import axios from 'axios'
-import { API_BASE_URL } from '@/config'
+import { API_BASE_URL } from '@/config/sidebarItems'
 
 const api = axios.create({
   baseURL: API_BASE_URL,

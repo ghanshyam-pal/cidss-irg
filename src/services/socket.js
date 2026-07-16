@@ -2,7 +2,7 @@
 // Socket.io singleton — import and call connect() once in AppShell
 
 import { io } from 'socket.io-client'
-import { WS_URL } from '@/config'
+import { WS_URL } from '@/config/sidebarItems'
 
 let socket = null
 

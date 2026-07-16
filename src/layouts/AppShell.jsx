@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, memo } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { MODULES } from "@/config";
+import { MODULES } from "@/config/sidebarItems";
 import { useStore } from "@/store";
 import { findActiveParentId } from "@/utils/sidebarHelpers";
 import ContourTexture from "@/components/core/Sidebar/ContourTexture";

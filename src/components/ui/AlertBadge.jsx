@@ -1,5 +1,5 @@
 // src/components/ui/AlertBadge.jsx
-import { ALERT_LEVELS } from "@/config";
+import { ALERT_LEVELS } from "@/config/sidebarItems";
 
 export default function AlertBadge({ level }) {
   const def = ALERT_LEVELS[level] || ALERT_LEVELS.NORMAL;
