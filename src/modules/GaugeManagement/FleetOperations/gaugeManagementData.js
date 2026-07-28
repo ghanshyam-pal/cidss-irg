@@ -285,5 +285,14 @@ export function computeFleetStats() {
   return { total, active, offline, transmissionHealth, lowBattery, calOverdue }
 }
 
+// gaugeManagementData.js — add near MARKER_COLORS export
+export const GAUGE_STATUS = {
+  ONLINE:         { bg: '#dcfce7', color: '#16a34a', label: 'ONLINE' },
+  DELAYED:        { bg: '#fef9c3', color: '#ca8a04', label: 'DELAYED' },
+  OFFLINE:        { bg: '#fee2e2', color: '#dc2626', label: 'OFFLINE' },
+  MAINTENANCE:    { bg: '#f1f5f9', color: '#64748b', label: 'MAINTENANCE' },
+  DECOMMISSIONED: { bg: '#f8fafc', color: '#94a3b8', label: 'DECOMMISSIONED' },
+}
+
 export { TECHNICIANS, FAULT_TYPES }
 

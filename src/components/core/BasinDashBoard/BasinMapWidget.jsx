@@ -23,6 +23,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import slmap from "@/data/geojsons/srilanka.geo.json";
+import riverBasins from "@/data/geojsons/RiverBasin.json";
 
 const BasinMapWidget = memo(
   ({
@@ -159,7 +160,24 @@ const BasinMapWidget = memo(
             attributionControl={false}
             className="w-full h-full bg-gradient-to-br from-sky-50 via-sky-100 to-sky-50 z-0 overflow-hidden"
           >
+
+            {/* {hydroLayers?.riverBasin && riverBasins && ( */}  
+            {mapMode === "hydro" && (  
+              <GeoJSON
+                key="river-basins-layer"
+                data={riverBasins}
+                style={(feature) => ({
+                  color: "#0284c7", // Sky blue border
+                  weight: 1.5,
+                  dashArray: "3, 3", // Dashed boundary line to distinguish from admin boundaries
+                  fillColor: "#38bdf8",
+                  fillOpacity: 0.15,
+                  interactive: false, // Prevents blocking clicks on markers below
+                })}
+              />
+             )} 
             {/* Linked Localized Feature Polygon Matrix */}
+            {mapMode === "meteo" && (
             <GeoJSON
               data={slmap}
               style={() => ({
@@ -169,7 +187,7 @@ const BasinMapWidget = memo(
                 fillOpacity: 0.45,
                 transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
               })}
-            />
+            /> )}
 
             {visibleMarkers.map((g) => {
               const coords = resolveCoords(g);

@@ -23,7 +23,7 @@ const TopNavigation = memo(({ filterBasin, setFilterBasin, onSearch }) => {
             31°C
           </span>
           <span className="text-[10px] font-black text-slate-400 tracking-wide uppercase leading-none">
-            LKT
+            Colombo
           </span>
         </div>
 
