@@ -9,14 +9,14 @@ import {
   Compass,
   ChevronDown,
   Droplets,
-  CloudRain
+  CloudRain,
 } from "lucide-react";
 
 const TopNavigation = memo(({ filterBasin, setFilterBasin, onSearch }) => {
   const basins = [null, "Kalu", "Kelani", "Mahaweli", "Nilwala", "Walawe"];
 
   return (
-    <div className="w-full max-w-full overflow-hidden flex flex-col xl:flex-row items-center justify-between gap-4 px-6 py-4 bg-white border-b border-slate-100 shadow-sm shadow-slate-200/20 z-50 relative">
+    <div className="w-full max-w-full overflow-hidden flex flex-col xl:flex-row items-center justify-between gap-4 px-6 py-4 bg-white border-b border-slate-100 shadow-sm shadow-slate-200/20 z-50 relative text-lg">
       {/* Telemetry Snapshot Segment — Clean Minimal Typography */}
       <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 shrink-0 w-full xl:w-auto text-left select-none">
         {/* Main Temperature Module */}

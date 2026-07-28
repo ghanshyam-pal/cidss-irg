@@ -58,7 +58,7 @@ const AlertsRow = memo(({ alerts = [], filterBasin }) => {
   if (!alerts.length) return null;
 
   return (
-    <div className="w-full max-w-full overflow-hidden flex flex-col">
+    <div className="w-full max-w-full overflow-hidden flex flex-col text-lg">
       {/* Header Log Summary */}
       <div className="flex items-center justify-between gap-3 mb-2.5 select-none shrink-0">
         <span className="text-xs font-black uppercase tracking-wider text-slate-400 font-mono flex items-center gap-1.5">

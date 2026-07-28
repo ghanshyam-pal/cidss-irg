@@ -85,7 +85,7 @@ export default function Dashboard() {
   }, [hydroLayers, meteoLayers, mapMode]);
 
   return (
-    <div className="w-full max-w-full overflow-x-hidden min-h-full bg-slate-50/50 font-sans text-slate-800 antialiased selection:bg-blue-500/10">
+    <div className="w-full max-w-full overflow-x-hidden min-h-full bg-slate-50/50 font-sans text-slate-800 antialiased selection:bg-blue-500/10 text-lg">
       {/* Smooth Staggered CSS Physics Definitions */}
       <style>{`
         @keyframes revealUp {

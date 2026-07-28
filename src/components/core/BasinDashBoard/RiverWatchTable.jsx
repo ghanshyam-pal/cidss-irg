@@ -42,7 +42,7 @@ const RiverWatchTable = memo(({ filterBasin, selGauge, setSelGauge }) => {
 
       {/* Responsive Horizontal Scrollproof Container */}
       <div className="w-full overflow-x-auto scrollbar-thin [-webkit-overflow-scrolling:touch]">
-        <Table className="w-full whitespace-nowrap text-xs">
+        <Table className="w-full whitespace-nowrap text-sm">
           <TableHeader>
             <TableRow className="bg-slate-50 border-b border-slate-200/60 pointer-events-none select-none">
               {[
