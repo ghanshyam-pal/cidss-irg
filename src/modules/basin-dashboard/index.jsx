@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useEffect } from "react";
 import { GAUGE_DATA, HYDRO_LAYERS, METEO_LAYERS, ACTIVE_ALERTS } from "./data";
 import TopNavigation from "@/components/core/BasinDashBoard/TopNavigation";
 import StaticAlertBanner from "@/components/core/BasinDashBoard/StaticAlertBanner";
@@ -23,6 +23,38 @@ export default function Dashboard() {
   const [meteoLayers, setMeteoLayers] = useState(
     METEO_LAYERS.map((l) => ({ ...l, active: l.default })),
   );
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (mapMode === "hydro") {
+        setHydroLayers((prev) => {
+          if (!prev.length) return prev;
+          // Find currently active index (or default to 0)
+          const activeIndex = prev.findIndex((l) => l.active);
+          const nextIndex = (activeIndex + 1) % prev.length;
+
+          return prev.map((layer, idx) => ({
+            ...layer,
+            active: idx === nextIndex,
+          }));
+        });
+      } else if (mapMode === "meteo") {
+        setMeteoLayers((prev) => {
+          if (!prev.length) return prev;
+          // Find currently active index (or default to 0)
+          const activeIndex = prev.findIndex((l) => l.active);
+          const nextIndex = (activeIndex + 1) % prev.length;
+
+          return prev.map((layer, idx) => ({
+            ...layer,
+            active: idx === nextIndex,
+          }));
+        });
+      }
+    }, 2000); // 2000ms = 2 seconds
+
+    return () => clearInterval(interval); // Cleanup timer on unmount / mode change
+  }, [mapMode]);
 
   const handleSearch = useCallback((item) => {
     if (item.type === "gauge") {
@@ -90,7 +122,7 @@ export default function Dashboard() {
         {/* Tier 1: Main Geographics Map & Real-Time Alert Desk Split */}
         <div className="grid grid-cols-1 lg:grid-cols-[clamp(450px,58%,940px)_1fr] gap-6 items-start w-full max-w-full">
           {/* Left Hand Hydrological Map (Primary Focus Anchor) */}
-          <div className="h-[52rem] rounded-2xl bg-white p-0.5 border border-slate-100 shadow-sm shadow-slate-200/30 overflow-hidden animate-reveal delay-1">
+          <div className="h-[50rem] rounded-2xl bg-white p-0.5 border border-slate-100 shadow-sm shadow-slate-200/30 overflow-hidden animate-reveal delay-1">
             <BasinMapWidget
               mapMode={mapMode}
               setMapMode={setMapMode}

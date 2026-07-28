@@ -64,13 +64,13 @@ const ObservedRainfall = memo(() => {
         </div>
       </div>
 
-      {/* Hardened Chart Workspace Container */}
-      <div className="flex-1 px-4 pt-4 pb-3 sm:px-5 w-full max-w-full overflow-hidden flex flex-col justify-end">
-        <div className="w-full h-[180px]">
+      {/* Hardened Chart Workspace Container with Horizontal Scroll Support */}
+      <div className="flex-1 px-3 pt-4 pb-3 sm:px-5 w-full max-w-full overflow-x-auto">
+        <div className="min-w-[480px] h-[200px]">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={RAINFALL_DATA}
-              margin={{ top: 5, right: 4, left: -32, bottom: 0 }}
+              margin={{ top: 10, right: 10, left: 10, bottom: 0 }}
               barCategoryGap="20%"
             >
               <CartesianGrid
@@ -86,6 +86,7 @@ const ObservedRainfall = memo(() => {
                 tickMargin={8}
               />
               <YAxis
+                width={45}
                 tick={{ fontSize: 11, fill: "#94a3b8", fontMono: true }}
                 unit="mm"
                 axisLine={false}

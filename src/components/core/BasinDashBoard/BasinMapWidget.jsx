@@ -149,7 +149,7 @@ const BasinMapWidget = memo(
         <div className="relative h-[440px] w-full max-w-full bg-slate-100 flex-1">
           <MapContainer
             center={SL_CENTER}
-            zoom={7}
+            zoom={7.5}
             minZoom={6}
             maxZoom={11}
             maxBounds={SL_BOUNDS}
@@ -188,6 +188,46 @@ const BasinMapWidget = memo(
                 transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
               })}
             /> )}
+
+            {/* Check active layer IDs */}
+            {mapMode === "hydro" && (
+              <>
+                {/* Example: Render River Basins if riverBasin layer is active */}
+                {hydroLayers.find((l) => l.id === "riverBasin")?.active && (
+                  <GeoJSON
+                    key="river-basins-layer"
+                    data={riverBasins}
+                    style={() => ({
+                      color: "#0284c7",
+                      weight: 1.5,
+                      dashArray: "3, 3",
+                      fillColor: "#38bdf8",
+                      fillOpacity: 0.15,
+                      interactive: false,
+                    })}
+                  />
+                )}
+              </>
+            )}
+
+            {mapMode === "meteo" && (
+              <>
+                {/* Example: Render Sri Lanka Admin boundaries if slmap layer is active */}
+                {meteoLayers.find((l) => l.id === "rainGauge")?.active && (
+                  <GeoJSON
+                    key="srilanka-admin-layer"
+                    data={slmap}
+                    style={() => ({
+                      color: impactMetrics.floodCount > 0 ? "#f43f5e" : "#10b981",
+                      weight: 2,
+                      fillColor: impactMetrics.floodCount > 0 ? "#fecdd3" : "#d1fae5",
+                      fillOpacity: 0.45,
+                      transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+                    })}
+                  />
+                )}
+              </>
+            )}
 
             {visibleMarkers.map((g) => {
               const coords = resolveCoords(g);

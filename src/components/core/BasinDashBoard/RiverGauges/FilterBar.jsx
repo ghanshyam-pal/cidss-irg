@@ -18,7 +18,7 @@ export default function FilterBar({
       </select>
       <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} style={{ fontSize: 12, fontWeight: 600, padding: '7px 10px', border: '1px solid #e2e8f0', borderRadius: 7, background: '#fff' }}>
         {['All', 'Alert', 'Flood'].map((s) => (
-          <option key={s} value={s}>{s === 'All' ? 'All Statuses' : s === 'Flood' ? 'Flood Only' : 'Alert Only'}</option>
+          <option key={s} value={s}>{s === 'All' ? 'All Status' : s === 'Flood' ? 'Flood Only' : 'Alert Only'}</option>
         ))}
       </select>
       <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} style={{ fontSize: 12, fontWeight: 600, padding: '7px 10px', border: '1px solid #e2e8f0', borderRadius: 7, background: '#fff' }}>

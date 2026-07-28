@@ -8,6 +8,8 @@ import {
   Filter,
   Compass,
   ChevronDown,
+  Droplets,
+  CloudRain
 } from "lucide-react";
 
 const TopNavigation = memo(({ filterBasin, setFilterBasin, onSearch }) => {
@@ -29,12 +31,24 @@ const TopNavigation = memo(({ filterBasin, setFilterBasin, onSearch }) => {
 
         {/* Dynamic Context Descriptor Strings */}
         <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5 text-xs font-bold text-slate-500">
-          <span className="flex items-center gap-1.5 text-slate-700 bg-blue-50/40 border border-blue-100/40 px-2.5 py-1 rounded-xl">
+          {/* <span className="flex items-center gap-1.5 text-slate-700 bg-blue-50/40 border border-blue-100/40 px-2.5 py-1 rounded-xl">
             <CloudSun className="w-4 h-4 text-blue-500 stroke-[2.2]" />
             Partly Cloudy
           </span>
           <span className="whitespace-nowrap font-mono text-slate-400 font-bold bg-slate-50 border border-slate-100 px-2 py-1 rounded-lg">
             H:33° L:26°
+          </span>
+          <span className="whitespace-nowrap font-semibold tracking-wide text-slate-500 flex items-center gap-1.5">
+            <Calendar className="w-3.5 h-3.5 text-slate-400 stroke-[2.2]" />
+            Thu, 16 Jul 2026
+          </span> */}
+          <span className="flex items-center gap-1.5 text-slate-700 bg-blue-50/40 border border-blue-100/40 px-2.5 py-1 rounded-xl">
+            <Droplets className="w-3.5 h-3.5 text-blue-500 stroke-[2.2]" />
+            Humidity: 78%
+          </span>
+          <span className="flex items-center gap-1.5 whitespace-nowrap font-mono text-slate-600 font-bold bg-slate-50 border border-slate-100 px-2.5 py-1 rounded-xl">
+            <CloudRain className="w-3.5 h-3.5 text-cyan-600 stroke-[2.2]" />
+            Rain: 0.2 mm/h
           </span>
           <span className="whitespace-nowrap font-semibold tracking-wide text-slate-500 flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5 text-slate-400 stroke-[2.2]" />

@@ -11,7 +11,67 @@ import {
 } from "recharts";
 import { GAUGE_DATA, GAUGE_SERIES } from "@/data/basinDashboard";
 import AlertBadge from "@/components/ui/AlertBadge";
-import { Gauge, Activity, ArrowUpRight, ShieldAlert } from "lucide-react";
+import { Gauge, Activity, ShieldAlert } from "lucide-react";
+
+// Custom Tooltip Content component to handle custom line style descriptions
+const CustomTooltip = ({ active, payload, label, threshold }) => {
+  if (!active || !payload || !payload.length) return null;
+
+  return (
+    <div className="bg-white border border-slate-200 rounded-xl shadow-lg p-3 text-xs space-y-2 select-none min-w-[200px]">
+      <p className="font-bold text-slate-800 pb-1 border-b border-slate-100 font-mono">
+        Time: {label}
+      </p>
+
+      <div className="space-y-1.5">
+        {payload.map((entry, index) => {
+          const isObserved = entry.dataKey === "observed";
+          return (
+            <div
+              key={`item-${index}`}
+              className="flex items-center justify-between gap-3"
+            >
+              <div className="flex items-center gap-2">
+                {/* Visual Line Style Indicator */}
+                <span
+                  className={`w-3.5 h-0.5 inline-block ${
+                    isObserved ? "bg-blue-500" : "bg-purple-500 border-b border-dashed border-purple-500"
+                  }`}
+                  style={{
+                    borderStyle: isObserved ? "solid" : "dashed",
+                  }}
+                />
+                <span className="font-semibold text-slate-700">
+                  {isObserved ? "Observed" : "Forecast"}
+                </span>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  ({isObserved ? "Solid Line" : "Dashed Line"})
+                </span>
+              </div>
+              <span className="font-mono font-bold text-slate-900">
+                {entry.value != null ? `${Number(entry.value).toFixed(2)} m` : "N/A"}
+              </span>
+            </div>
+          );
+        })}
+
+        {/* Straight Reference Line Indicator for Threshold */}
+        {threshold != null && (
+          <div className="pt-1.5 border-t border-slate-100 flex items-center justify-between gap-3 text-slate-500">
+            <div className="flex items-center gap-2">
+              <span className="w-3.5 h-0.5 bg-rose-500 inline-block" />
+              <span className="font-semibold text-rose-600">Threshold</span>
+              <span className="text-[10px] text-slate-400 font-mono">(Straight Line)</span>
+            </div>
+            <span className="font-mono font-bold text-rose-600">
+              {Number(threshold).toFixed(2)} m
+            </span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
 
 const GaugeChart = memo(({ selGauge, setSelGauge }) => {
   const { series, gauge } = useMemo(() => {
@@ -144,35 +204,13 @@ const GaugeChart = memo(({ selGauge, setSelGauge }) => {
               />
               <Tooltip
                 cursor={{ stroke: "#e2e8f0", strokeWidth: 1.5 }}
-                contentStyle={{
-                  fontSize: 12,
-                  borderRadius: 12,
-                  border: "1px solid #e2e8f0",
-                  backgroundColor: "#ffffff",
-                  boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.05)",
-                  padding: "10px 14px",
-                }}
-                formatter={(v, n) => [
-                  <span className="font-mono font-bold text-slate-900">
-                    {v} m
-                  </span>,
-                  n === "observed" ? (
-                    <span className="text-blue-600 font-semibold">
-                      Observed Reading
-                    </span>
-                  ) : (
-                    <span className="text-purple-600 font-semibold">
-                      Predictive Trend
-                    </span>
-                  ),
-                ]}
+                content={<CustomTooltip threshold={gauge?.threshold} />}
               />
 
               {/* Critical Level Threshold Marker Band */}
               <ReferenceLine
                 y={gauge?.threshold}
                 stroke="#ef4444"
-                strokeDasharray="4 4"
                 strokeWidth={1.5}
                 label={{
                   value: `CRITICAL LEVEL: ${gauge?.threshold}m`,
@@ -206,7 +244,7 @@ const GaugeChart = memo(({ selGauge, setSelGauge }) => {
                   stroke: "#ffffff",
                   strokeWidth: 2,
                 }}
-                name="observed"
+                name="Observed"
               />
               <Area
                 type="monotone"
@@ -216,7 +254,7 @@ const GaugeChart = memo(({ selGauge, setSelGauge }) => {
                 strokeDasharray="4 4"
                 fill="url(#foreGrad)"
                 dot={false}
-                name="forecast"
+                name="Forecast"
               />
             </AreaChart>
           </ResponsiveContainer>

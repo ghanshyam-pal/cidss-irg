@@ -6,7 +6,7 @@ export default function LiveReadingsPanel({ sd, statusD, readings, maxToday, min
   return (
     <Panel title="Live Readings">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 8 }}>
-        <span style={{ fontSize: 11, color: '#94a3b8' }}>Current ({NOW.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })} LKT)</span>
+        <span style={{ fontSize: 11, color: '#94a3b8' }}>Current ({NOW.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })} )</span>
         <span style={{ fontSize: 20, fontWeight: 800, color: statusD.color }}>{fmt(sd.current)} m</span>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5,1fr)', gap: 4, marginBottom: 8 }}>

@@ -118,13 +118,13 @@ const RainfallForecastPanel = memo(() => {
   return (
     <Card className="w-full max-w-full overflow-hidden rounded-2xl border border-slate-100/80 shadow-sm shadow-slate-200/40 bg-white">
       {/* Segmented Control Header Panel */}
-      <div className="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row gap-4 sm:items-center justify-between bg-slate-50/30">
+      <div className="px-5 py-4 border-b border-slate-100 flex flex-wrap gap-4 items-center justify-between bg-slate-50/30">
         <span className="text-sm font-bold text-slate-900 tracking-tight flex items-center gap-2 select-none">
           <CloudRain className="w-4 h-4 text-blue-500 stroke-[2.2]" />
-          Rainfall Projections Center
+          Rainfall Projections Center (in mm)
         </span>
 
-        <div className="flex bg-slate-100 border border-slate-200/40 rounded-xl p-1 gap-0.5 self-end sm:self-auto">
+        <div className="flex bg-slate-100 border border-slate-200/40 rounded-xl p-1 gap-0.5 overflow-x-auto max-w-full">
           {[
             ["daily", "7-Day Projections", Calendar],
             ["basin", "By Catchment Matrix", Layers],
@@ -133,7 +133,7 @@ const RainfallForecastPanel = memo(() => {
               key={k}
               type="button"
               onClick={() => setForecastTab(k)}
-              className={`px-3.5 py-1.5 text-xs font-bold rounded-lg cursor-pointer flex items-center gap-1.5 transition-all duration-200 ${
+              className={`px-3.5 py-1.5 text-xs font-bold rounded-lg cursor-pointer flex items-center gap-1.5 transition-all duration-200 whitespace-nowrap ${
                 forecastTab === k
                   ? "bg-slate-900 text-white shadow-sm font-extrabold"
                   : "bg-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-200/40"
@@ -147,110 +147,124 @@ const RainfallForecastPanel = memo(() => {
       </div>
 
       {/* Main Structural Space */}
-      <div className="px-3 py-5 w-full max-w-full overflow-hidden">
+      <div className="px-3 py-5 w-full max-w-full overflow-x-auto">
         {forecastTab === "daily" ? (
           <div className="space-y-6">
-            {/* Restyled Clean, Non-Noisy 7-Day Card Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-3 w-full">
-              {FORECAST_7DAY.map((d) => {
-                const config = getIntensityConfig(d.intensity, d.rainfall);
-                const StatusIcon = config.icon;
+            {/* Scrollable Container for Cards on Zoomed Viewports */}
+            <div className="w-full overflow-x-auto pb-2">
+              <div className="grid grid-cols-7 gap-3 min-w-[700px]">
+                {FORECAST_7DAY.map((d) => {
+                  const config = getIntensityConfig(d.intensity, d.rainfall);
+                  const StatusIcon = config.icon;
 
-                return (
-                  <div
-                    key={d.date}
-                    className={`flex flex-col items-center justify-between p-4 rounded-xl bg-slate-50/65 hover:bg-white border text-center transition-all duration-200 hover:shadow-md hover:shadow-slate-200/30 hover:scale-[1.01] group ${config.borderStyle}`}
-                    title={config.impactSummary}
-                  >
-                    <span className="text-xs text-slate-400 font-bold tracking-wider uppercase font-mono">
-                      {d.date}
-                    </span>
-
-                    <div className="my-3 flex items-center justify-center p-2 rounded-xl bg-white shadow-sm border border-slate-150 relative group-hover:scale-110 transition-transform duration-200">
-                      <StatusIcon
-                        className="w-5 h-5 stroke-[2.2]"
-                        style={{ color: config.color }}
-                      />
-                    </div>
-
-                    <div className="flex items-baseline gap-0.5 justify-center">
-                      <span className="text-lg font-black tracking-tight text-slate-950">
-                        {d.rainfall}
-                      </span>
-                      <span className="text-xs text-slate-400 font-bold">
-                        mm
-                      </span>
-                    </div>
-
-                    <span
-                      className={`text-[11px] mt-2.5 font-bold rounded-md px-2 py-0.5 tracking-wide inline-block border ${config.badge}`}
+                  return (
+                    <div
+                      key={d.date}
+                      className={`flex flex-col items-center justify-between p-3.5 rounded-xl bg-slate-50/65 hover:bg-white border text-center transition-all duration-200 hover:shadow-md hover:shadow-slate-200/30 hover:scale-[1.01] group ${config.borderStyle}`}
+                      title={config.impactSummary}
                     >
-                      {d.intensity}
-                    </span>
-                  </div>
-                );
-              })}
+                      <span className="text-xs text-slate-400 font-bold tracking-wider uppercase font-mono">
+                        {d.date}
+                      </span>
+
+                      <div className="my-2.5 flex items-center justify-center p-2 rounded-xl bg-white shadow-sm border border-slate-150 relative group-hover:scale-110 transition-transform duration-200">
+                        <StatusIcon
+                          className="w-5 h-5 stroke-[2.2]"
+                          style={{ color: config.color }}
+                        />
+                      </div>
+
+                      <div className="flex items-baseline gap-0.5 justify-center">
+                        <span className="text-lg font-black tracking-tight text-slate-950">
+                          {d.rainfall}
+                        </span>
+                        <span className="text-xs text-slate-400 font-bold">
+                          mm
+                        </span>
+                      </div>
+
+                      <span
+                        className={`text-[11px] mt-2.5 font-bold rounded-md px-2 py-0.5 tracking-wide inline-block border ${config.badge}`}
+                      >
+                        {d.intensity}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
-            {/* Continuous Area Trend Area Model — Ideal for Operators */}
-            <div className="w-full max-w-full overflow-hidden pt-2">
-              <ResponsiveContainer width="100%" height={130}>
-                <AreaChart
-                  data={FORECAST_7DAY}
-                  margin={{ top: 5, right: 0, left: -24, bottom: 0 }}
-                >
-                  <defs>
-                    <linearGradient
-                      id="rainAreaGrad"
-                      x1="0"
-                      y1="0"
-                      x2="0"
-                      y2="1"
-                    >
-                      <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.2} />
-                      <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid
-                    strokeDasharray="3 3"
-                    stroke="#f1f5f9"
-                    vertical={false}
-                  />
-                  <XAxis
-                    dataKey="date"
-                    tick={{ fontSize: 12, fill: "#94a3b8", fontWeight: 500 }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <YAxis
-                    tick={{ fontSize: 12, fill: "#94a3b8", fontMono: true }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <Tooltip
-                    contentStyle={{
-                      fontSize: 12,
-                      borderRadius: 12,
-                      border: "1px solid #e2e8f0",
-                    }}
-                    formatter={(v) => [`${v} mm`, "Accumulation Amount"]}
-                  />
-                  <Area
-                    type="monotone"
-                    dataKey="rainfall"
-                    stroke="#3b82f6"
-                    strokeWidth={2.5}
-                    fill="url(#rainAreaGrad)"
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
+            {/* Continuous Area Trend Area Model */}
+            <div className="w-full overflow-x-auto pt-2">
+              <div className="min-w-[500px]">
+                <ResponsiveContainer width="100%" height={130}>
+                  <AreaChart
+                    data={FORECAST_7DAY}
+                    margin={{ top: 5, right: 10, left: 10, bottom: 0 }}
+                  >
+                    <defs>
+                      <linearGradient
+                        id="rainAreaGrad"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop
+                          offset="5%"
+                          stopColor="#3b82f6"
+                          stopOpacity={0.2}
+                        />
+                        <stop
+                          offset="95%"
+                          stopColor="#3b82f6"
+                          stopOpacity={0}
+                        />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid
+                      strokeDasharray="3 3"
+                      stroke="#f1f5f9"
+                      vertical={false}
+                    />
+                    <XAxis
+                      dataKey="date"
+                      tick={{ fontSize: 12, fill: "#94a3b8", fontWeight: 500 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      width={45}
+                      tick={{ fontSize: 12, fill: "#94a3b8", fontMono: true }}
+                      unit=""
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        fontSize: 12,
+                        borderRadius: 12,
+                        border: "1px solid #e2e8f0",
+                      }}
+                      formatter={(v) => [`${v} mm`, "Accumulation Amount"]}
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="rainfall"
+                      stroke="#3b82f6"
+                      strokeWidth={2.5}
+                      fill="url(#rainAreaGrad)"
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
             </div>
           </div>
         ) : (
           <div className="space-y-5">
             {/* Decoupled Dropdown Selector Bar Layout */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
-              <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+              <div className="flex items-center gap-2.5 flex-wrap">
                 <span className="text-xs font-bold text-slate-400 uppercase tracking-wide">
                   Select Monitoring Target:
                 </span>
@@ -281,61 +295,66 @@ const RainfallForecastPanel = memo(() => {
                 );
               })()}
             </div>
+
             {/* Matrix Graphic Context Map */}
-            <div className="w-full max-w-full overflow-hidden">
-              <ResponsiveContainer width="100%" height={180}>
-                <AreaChart
-                  data={RAINFALL_FORECAST_BASIN}
-                  margin={{ top: 10, right: 0, left: -24, bottom: 0 }}
-                >
-                  <CartesianGrid
-                    strokeDasharray="3 3"
-                    stroke="#f1f5f9"
-                    vertical={false}
-                  />
-                  <XAxis
-                    dataKey="day"
-                    tick={{ fontSize: 12, fill: "#94a3b8", fontWeight: 500 }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <YAxis
-                    tick={{ fontSize: 12, fill: "#94a3b8", fontMono: true }}
-                    unit=" mm"
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <Tooltip
-                    contentStyle={{
-                      fontSize: 12,
-                      borderRadius: 12,
-                      border: "1px solid #e2e8f0",
-                    }}
-                  />
-                  <Legend
-                    verticalAlign="top"
-                    height={36}
-                    iconType="circle"
-                    wrapperStyle={{ fontSize: 12, fontWeight: 600 }}
-                  />
-                  {basinsConfig.map((b) => (
-                    <Area
-                      key={b.id}
-                      type="monotone"
-                      dataKey={b.id}
-                      stroke={b.color}
-                      strokeWidth={selBasin === b.id ? 3 : 1}
-                      fill="transparent"
-                      strokeOpacity={selBasin === b.id ? 1.0 : 0.2}
-                      name={b.id}
+            <div className="w-full overflow-x-auto">
+              <div className="min-w-[500px]">
+                <ResponsiveContainer width="100%" height={180}>
+                  <AreaChart
+                    data={RAINFALL_FORECAST_BASIN}
+                    margin={{ top: 10, right: 10, left: 10, bottom: 0 }}
+                  >
+                    <CartesianGrid
+                      strokeDasharray="3 3"
+                      stroke="#f1f5f9"
+                      vertical={false}
                     />
-                  ))}
-                </AreaChart>
-              </ResponsiveContainer>
+                    <XAxis
+                      dataKey="day"
+                      tick={{ fontSize: 12, fill: "#94a3b8", fontWeight: 500 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      width={45}
+                      tick={{ fontSize: 12, fill: "#94a3b8", fontMono: true }}
+                      unit=""
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        fontSize: 12,
+                        borderRadius: 12,
+                        border: "1px solid #e2e8f0",
+                      }}
+                    />
+                    <Legend
+                      verticalAlign="top"
+                      height={36}
+                      iconType="circle"
+                      wrapperStyle={{ fontSize: 12, fontWeight: 600 }}
+                    />
+                    {basinsConfig.map((b) => (
+                      <Area
+                        key={b.id}
+                        type="monotone"
+                        dataKey={b.id}
+                        stroke={b.color}
+                        strokeWidth={selBasin === b.id ? 3 : 1}
+                        fill="transparent"
+                        strokeOpacity={selBasin === b.id ? 1.0 : 0.2}
+                        name={b.id}
+                      />
+                    ))}
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
             </div>
-            {/* Operational DSS Footer Panel featuring the Interactive Explanation Popover */}
-            <div className="px-4 py-3 bg-slate-50 border border-slate-100 rounded-xl text-xs text-slate-600 font-medium tracking-wide flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-inner relative max-w-full overflow-hidden">
-              {/* DSS Risk Section — Now dynamically expands to use available center space */}
+
+            {/* Operational DSS Footer Panel */}
+            <div className="px-4 py-3 bg-slate-50 border border-slate-100 rounded-xl text-xs text-slate-600 font-medium tracking-wide flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-inner relative max-w-full">
+              {/* DSS Risk Section */}
               <div className="flex-1 min-w-0 flex items-center gap-2 font-bold text-slate-700">
                 <AlertTriangle className="w-4 h-4 text-amber-500 stroke-[2.2] shrink-0" />
                 <span className="truncate block w-full">
@@ -363,7 +382,7 @@ const RainfallForecastPanel = memo(() => {
                 </span>
               </div>
 
-              {/* Control Actions & Matrix Metadata — Locks cleanly to the right edge */}
+              {/* Control Actions & Matrix Metadata */}
               <div className="flex items-center gap-4 shrink-0 justify-between md:justify-end w-full md:w-auto border-t md:border-t-0 border-slate-200/60 pt-2 md:pt-0">
                 <button
                   type="button"
@@ -382,10 +401,9 @@ const RainfallForecastPanel = memo(() => {
                 </span>
               </div>
 
-              {/* Luminous Responsive Overlay Context Popover */}
+              {/* Context Popover */}
               {showInfoPopover && (
                 <>
-                  {/* Click Shield Overlay for Small Touch Viewports */}
                   <div
                     className="fixed inset-0 z-40 md:hidden bg-slate-950/10 backdrop-blur-xs"
                     onClick={() => setShowInfoPopover(false)}
