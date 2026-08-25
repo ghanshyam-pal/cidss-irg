@@ -6,7 +6,8 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import AppShell from "@/layouts/AppShell";
 import PageLoader from "@/components/ui/PageLoader";
 import LoginPage from "@/pages/LoginPage";
-import LoginPage1 from "@/pages//Login";
+import LoginPage1 from "@/pages/Login";
+import About from "@/pages/about";
 import NotFoundPage from "@/pages/NotFoundPage";
 
 // Lazy-loaded module pages
@@ -89,6 +90,10 @@ export default function App() {
             <Route
               path="flood-model"
               element={<FloodModel />}
+            />
+             <Route
+              path="about"
+              element={<About />}
             />
             {/* <Route path="alert-engine"      element={<AlertEnginePage />} />
             <Route path="forecast-map"      element={<ForecastMapPage />} />

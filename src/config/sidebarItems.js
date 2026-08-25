@@ -67,15 +67,15 @@ export const MODULES = [
   //     { id: 'm6-advisory', label: 'Advisories', path: '/alert-engine/advisory' },
   //   ],
   // },
-  {
-    id: 'flood-map',
-    label: 'Flood Forecast Map',
-    icon: 'map',
-    children: [
-      { id: 'm7-live',       label: 'Live Forecast Maps', path: '/flood-forecast-map/live' },
-      { id: 'm7-historical', label: 'Historical Maps', path: '/flood-forecast-map/historical' },
-    ],
-  },
+  // {
+  //   id: 'flood-map',
+  //   label: 'Flood Forecast Map',
+  //   icon: 'map',
+  //   children: [
+  //     { id: 'm7-live',       label: 'Live Forecast Maps', path: '/flood-forecast-map/live' },
+  //     { id: 'm7-historical', label: 'Historical Maps', path: '/flood-forecast-map/historical' },
+  //   ],
+  // },
   { 
     id: 'reservoir-anomaly', 
     label: 'Reservoir Operations ', 
@@ -86,7 +86,8 @@ export const MODULES = [
   },
   { id: 'public-api', label: 'Public Data API', path: '/public-data-api', icon: 'terminal' },
   { id: 'portal', label: 'Community Portal', path: '/community-portal', icon: 'users' },
+  { id: 'about', label: 'About', path: '/about', icon: 'file' },
   // { id: 'hydromet', label: 'Hydromet Analysis', path: '/hydromet-analysis', icon: 'cloud' },
-  { id: 'ai-assistant', label: 'AI Assistant', path: '/ai-assistant', icon: 'cpu' },
-  { id: 'reports', label: 'Reports & Archive', path: '/reports-archive', icon: 'file' },
+  // { id: 'ai-assistant', label: 'AI Assistant', path: '/ai-assistant', icon: 'cpu' },
+  // { id: 'reports', label: 'Reports & Archive', path: '/reports-archive', icon: 'file' },
 ]

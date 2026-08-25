@@ -806,37 +806,28 @@ export default function M3CommunityPage() {
         </div>
 
         {/* ── Flood risk map (simplified SVG) ── */}
-        <Card style={{ marginBottom: 16 }}>
+        {/* <Card style={{ marginBottom: 16 }}>
           <div style={{ padding: '12px 16px', borderBottom: '1px solid #f1f5f9' }}>
             <div style={{ fontSize: 14, fontWeight: 700, color: '#1e293b' }}>{t.floodRiskMap} — {district}</div>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 0 }}>
             <div style={{ position: 'relative', height: 280, background: 'linear-gradient(135deg, #dbeafe, #bfdbfe)' }}>
               <svg width="100%" height="100%" viewBox="0 0 600 280">
-                {/* District outline */}
                 <path d="M80,40 L520,40 L540,240 L60,240 Z" fill="#a7f3d0" stroke="#059669" strokeWidth="2" />
-                {/* Flood-prone zone */}
                 <ellipse cx="300" cy="160" rx="120" ry="55" fill="#ef4444" opacity="0.25" />
                 <ellipse cx="200" cy="190" rx="70" ry="35" fill="#f97316" opacity="0.2" />
-                {/* River */}
                 <path d="M80,180 Q200,140 300,160 Q400,180 520,150" stroke="#1d4ed8" strokeWidth="4" fill="none" opacity="0.7" />
-                {/* Gauge marker */}
                 <circle cx="300" cy="160" r="14" fill={sc.color} opacity="0.3" />
                 <circle cx="300" cy="160" r="7" fill={sc.color} />
                 <text x="316" y="155" fontSize="11" fill="#1e293b" fontWeight="700">{dd.gauge.level.toFixed(2)}m</text>
-                {/* Shelter */}
                 <text x="380" y="105" fontSize="18">⛺</text>
                 <text x="400" y="112" fontSize="10" fill="#374151" fontWeight="600">Shelter</text>
-                {/* Hospital */}
                 <text x="150" y="90" fontSize="18">🏥</text>
                 <text x="170" y="97" fontSize="10" fill="#374151" fontWeight="600">Hospital</text>
-                {/* Roads */}
                 <line x1="80" y1="160" x2="520" y2="160" stroke="#94a3b8" strokeWidth="2" strokeDasharray="6 3" />
                 <line x1="300" y1="40" x2="300" y2="240" stroke="#94a3b8" strokeWidth="2" strokeDasharray="6 3" />
-                {/* Labels */}
                 <text x="290" y="35" fontSize="12" fill="#1e293b" fontWeight="700" textAnchor="middle">{district} District</text>
               </svg>
-              {/* Legend */}
               <div style={{
                 position: 'absolute', bottom: 10, left: 10,
                 background: 'rgba(255,255,255,0.95)', borderRadius: 8, padding: '8px 12px',
@@ -858,7 +849,7 @@ export default function M3CommunityPage() {
               </div>
             </div>
           </div>
-        </Card>
+        </Card> */}
 
         {/* ── Awareness accordion ── */}
         <div style={{ marginBottom: 16 }}>
