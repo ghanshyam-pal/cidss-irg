@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import AppShell from "@/layouts/AppShell";
 import PageLoader from "@/components/ui/PageLoader";
 import LoginPage from "@/pages/LoginPage";
+import LoginPage1 from "@/pages//Login";
 import NotFoundPage from "@/pages/NotFoundPage";
 
 // Lazy-loaded module pages
@@ -24,7 +25,9 @@ const ReservoirMgmt = lazy(() => import("./modules/reservoir/reservoirMgmt"));
 const HistoricalData = lazy(() => import("./modules/HistoricalData/index"));
 const ImpactForecast = lazy(() => import("./modules/ImpactForecast/index"));
 const DataEntry         = lazy(() => import('./modules/HistoricalData/DataEntry')) 
-
+const Community         = lazy(() => import('./modules/community/index')) 
+const PublicAPI         = lazy(() => import('./modules/public-api/index')) 
+const FloodModel = lazy(() => import('./modules/flood-model/index.jsx'))
 
 export default function App() {
   return (
@@ -32,7 +35,8 @@ export default function App() {
       <Suspense fallback={<PageLoader />}>
         <Routes>
           {/* Public */}
-          <Route path="/login" element={<LoginPage />} />
+          <Route path="/login" element={<LoginPage1 />} />
+          <Route path="/login1" element={<LoginPage />} />
 
           {/* Protected — all inside AppShell */}
           <Route path="/" element={<AppShell />}>
@@ -70,6 +74,21 @@ export default function App() {
             <Route
               path="reservoir-anomaly-map/mgmt"
               element={<ReservoirMgmt />}
+            />
+
+            <Route
+              path="community-portal"
+              element={<Community />}
+            />
+
+            <Route
+              path="public-data-api"
+              element={<PublicAPI />}
+            />
+
+            <Route
+              path="flood-model"
+              element={<FloodModel />}
             />
             {/* <Route path="alert-engine"      element={<AlertEnginePage />} />
             <Route path="forecast-map"      element={<ForecastMapPage />} />

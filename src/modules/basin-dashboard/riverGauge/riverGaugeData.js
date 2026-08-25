@@ -123,6 +123,7 @@ export const STATION_META = Object.fromEntries(
       officer: officer,
       baseLevel: g.level,
       trendHint: g.trend,
+      lastUpdated: g.lastUpdated || null,
     }];
   })
 );

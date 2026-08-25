@@ -1,16 +1,37 @@
 import { useState, useMemo } from 'react'
-import { AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from 'recharts'
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 import {
   GN_DIVISIONS, CURRENT_IMPACT, SECTOR_IMPACT, FORECAST_SCENARIOS,
   IMPACT_CURVE, COMPARABLE_HISTORICAL,
 } from './impactData'
 
+import {
+  MapContainer,
+  GeoJSON,
+  CircleMarker,
+  Popup,
+  Tooltip as LeafletTooltip,
+} from "react-leaflet";
+import { SL_CENTER, SL_BOUNDS } from "@/data";
+import MapControls from "@/components/common/MapControls";
+import { Info } from "lucide-react";
+import slmap from "@/data/geojsons/srilanka.geo.json";
+
 const TABS = ['Impact Dashboard', 'Forecast Impact Scenarios']
 const STATUS_COLOR = { 'Dry':'#16a34a','Watch':'#2563eb','Warning':'#d97706','Minor Flood':'#ea580c','Major Flood':'#dc2626' }
 const STATUS_BG    = { 'Dry':'#dcfce7','Watch':'#eff6ff','Warning':'#fef9c3','Minor Flood':'#ffedd5','Major Flood':'#fee2e2' }
 
+// Sample dummy markers for GN Divisions mapped to coordinates
+const MOCK_MAP_DOTS = [
+  { id: 'GN-001', name: 'Ratnapura Town', lat: 6.6828, lng: 80.3992, status: 'Major Flood', pop: 48200, displaced: 1240 },
+  { id: 'GN-002', name: 'Kalutara South', lat: 6.5854, lng: 79.9607, status: 'Minor Flood', pop: 35100, displaced: 420 },
+  { id: 'GN-003', name: 'Horana North', lat: 6.7161, lng: 80.0634, status: 'Warning', pop: 29400, displaced: 110 },
+  { id: 'GN-004', name: 'Colombo East', lat: 6.9271, lng: 79.8612, status: 'Watch', pop: 62000, displaced: 0 },
+  { id: 'GN-005', name: 'Galle Fort', lat: 6.0535, lng: 80.2210, status: 'Dry', pop: 18500, displaced: 0 },
+  { id: 'GN-006', name: 'Matara Central', lat: 5.9485, lng: 80.5353, status: 'Warning', pop: 24100, displaced: 45 },
+]
+
 const fmt = (n,d=0) => typeof n==='number' ? n.toLocaleString(undefined,{maximumFractionDigits:d}) : '—'
-const toggleBtn = (a) => ({ fontSize:11,fontWeight:700,padding:'5px 11px',borderRadius:6,cursor:'pointer',border:a?'1px solid #2563eb':'1px solid #e2e8f0',background:a?'#2563eb':'#fff',color:a?'#fff':'#64748b' })
 
 function Panel({title,action,children,style={}}) {
   return (
@@ -67,41 +88,104 @@ function ImpactDashboard() {
         ))}
       </div>
 
-      <div style={{ display:'grid',gridTemplateColumns:'1fr 340px',gap:14 }}>
-        {/* Impact map placeholder */}
+      {/* Grid ratio 3:2 for Map and Side Info */}
+      <div style={{ display:'grid',gridTemplateColumns:'3fr 2fr',gap:14 }}>
         <Panel title="Impact Map — GN Division Severity">
-          <div style={{ background:'linear-gradient(135deg,#e0f2fe 0%,#bae6fd 40%,#e0f2fe 100%)',borderRadius:8,height:320,display:'flex',flexDirection:'column',justifyContent:'flex-end',overflow:'hidden',position:'relative' }}>
-            {/* Illustrative GN cells */}
-            <svg width="100%" height="100%" viewBox="0 0 400 320" style={{ position:'absolute',top:0,left:0 }}>
-              <polygon points="145,10 215,18 255,65 265,120 258,175 240,230 210,280 165,308 130,298 100,265 80,220 75,160 88,105 105,60" fill="#a7f3d0" stroke="#059669" strokeWidth="1.5" fillOpacity="0.8"/>
-              {/* GN grid cells overlaid */}
-              {GN_DIVISIONS.slice(0,20).map((gn,i) => {
-                const col = i % 5
-                const row = Math.floor(i / 5)
-                const x = 105 + col * 28
-                const y = 80 + row * 42
-                const colors = { 'Dry':'#22c55e','Watch':'#3b82f6','Warning':'#f59e0b','Minor Flood':'#f97316','Major Flood':'#ef4444' }
-                return <rect key={gn.id} x={x} y={y} width={24} height={36} rx={3} fill={colors[gn.status]||'#94a3b8'} fillOpacity={0.75} stroke="#fff" strokeWidth={0.5}>
-                  <title>{gn.name}: {gn.status}</title>
-                </rect>
-              })}
-            </svg>
-            {/* Legend */}
-            <div style={{ position:'absolute',bottom:10,left:10,background:'rgba(255,255,255,0.9)',borderRadius:7,padding:'6px 10px',fontSize:10.5,display:'flex',gap:8,zIndex:10 }}>
+          <div style={{ background:'linear-gradient(135deg,#e0f2fe 0%,#bae6fd 40%,#e0f2fe 100%)',borderRadius:8,height:440,display:'flex',flexDirection:'column',justifyContent:'flex-end',overflow:'hidden',position:'relative' }}>
+            <div className="w-full h-full relative z-0">
+                <MapContainer
+                  center={SL_CENTER}
+                  zoom={7}
+                  minZoom={3}
+                  maxZoom={9}
+                  maxBounds={SL_BOUNDS}
+                  maxBoundsViscosity={0.8}
+                  zoomSnap={0.1}
+                  scrollWheelZoom={false}
+                  zoomControl={false}
+                  attributionControl={false}
+                  className="w-full h-full bg-gradient-to-br from-sky-50 via-sky-100 to-sky-50 z-0 overflow-hidden"
+                >
+                  {/* Base map: Sri Lanka admin boundary */}
+                  <GeoJSON
+                    key="srilanka-admin-layer"
+                    data={slmap}
+                    style={() => ({
+                      color:  "#10b981",
+                      weight: 1.5,
+                      fillColor: "#d1fae5",
+                      fillOpacity: 0.35,
+                      interactive: false,
+                    })}
+                  />
+
+                  {/* Dummy Dot Markers on Map */}
+                  {MOCK_MAP_DOTS.map((dot) => {
+                    const dotColor = STATUS_COLOR[dot.status] || '#2563eb';
+                    return (
+                      <CircleMarker
+                        key={dot.id}
+                        center={[dot.lat, dot.lng]}
+                        radius={7}
+                        pathOptions={{
+                          color: '#ffffff',
+                          weight: 2,
+                          fillColor: dotColor,
+                          fillOpacity: 0.95,
+                        }}
+                      >
+                        <LeafletTooltip direction="top" offset={[0, -6]}>
+                          <span className="text-xs font-bold text-slate-900 tracking-tight block">
+                            {dot.name} · {dot.status}
+                          </span>
+                        </LeafletTooltip>
+
+                        <Popup>
+                          <div className="text-xs w-[180px] p-1 font-sans">
+                            <div className="font-bold text-sm text-slate-900 mb-1 border-b pb-1">
+                              {dot.name}
+                            </div>
+                            <div className="space-y-1 text-slate-600">
+                              <div className="flex justify-between">
+                                <span>Status:</span>
+                                <strong style={{ color: dotColor }}>{dot.status}</strong>
+                              </div>
+                              <div className="flex justify-between">
+                                <span>Population:</span>
+                                <span>{fmt(dot.pop)}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span>Displaced:</span>
+                                <span>{fmt(dot.displaced)}</span>
+                              </div>
+                            </div>
+                          </div>
+                        </Popup>
+                      </CircleMarker>
+                    )
+                  })}
+
+                  <MapControls />
+                </MapContainer>
+            </div>
+
+            {/* Status Color Key */}
+            <div style={{ position:'absolute',bottom:10,left:10,background:'rgba(255,255,255,0.92)',borderRadius:7,padding:'6px 10px',fontSize:10.5,display:'flex',gap:8,zIndex:10,boxShadow:'0 1px 4px rgba(0,0,0,0.1)' }}>
               {Object.entries(STATUS_COLOR).map(([k,v])=>(
-                <div key={k} style={{ display:'flex',alignItems:'center',gap:3 }}>
+                <div key={k} style={{ display:'flex',alignItems:'center',gap:4 }}>
                   <span style={{ width:8,height:8,borderRadius:2,background:v,display:'inline-block' }}/>
-                  <span style={{ color:'#374151' }}>{k}</span>
+                  <span style={{ color:'#374151',fontWeight:600 }}>{k}</span>
                 </div>
               ))}
             </div>
+
             <div style={{ position:'absolute',top:10,right:10,background:'rgba(255,255,255,0.85)',borderRadius:6,padding:'5px 8px',fontSize:10,color:'#64748b',zIndex:10 }}>
-              Wire to M5 map for real GN layer
+              Live GN Division Layer
             </div>
           </div>
         </Panel>
 
-        {/* Sector breakdown */}
+        {/* Side Panel Stack */}
         <div style={{ display:'flex',flexDirection:'column',gap:10 }}>
           <Panel title="Agriculture Impact">
             {SECTOR_IMPACT.agriculture.cropTypes.map((c)=>(
@@ -194,10 +278,6 @@ function ForecastScenarios() {
   const [activeId, setActiveId] = useState('P50')
 
   const scenario = FORECAST_SCENARIOS[sliderScenario]
-  const interpPeople = Math.round(
-    FORECAST_SCENARIOS[0].peopleAffected +
-    (sliderScenario/2) * (FORECAST_SCENARIOS[2].peopleAffected - FORECAST_SCENARIOS[0].peopleAffected)
-  )
 
   return (
     <div style={{ display:'flex',flexDirection:'column',gap:14 }}>

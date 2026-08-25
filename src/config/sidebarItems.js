@@ -28,7 +28,7 @@ export const MODULES = [
     icon: 'settings',
     children: [
       { id: 'm11-fleet', label: 'Fleet Operation', path: '/gauge-management/fleet-operation' },
-      { id: 'm12-fleet', label: 'Data Entry', path: '/historical-data/data-entry' },
+      
 
     ],
   },
@@ -38,6 +38,7 @@ export const MODULES = [
     icon: 'history',
     children: [
       { id: 'm12-fleet', label: 'Historical Archive', path: '/historical-data/history' },
+      { id: 'm12-fleet1', label: 'Data Entry', path: '/historical-data/data-entry' },
     ],
   },
   {
@@ -54,18 +55,18 @@ export const MODULES = [
     icon: 'trending',
     children: [
       { id: 'm4-forecast', label: 'Forecast vs Observed', path: '/forecast-discharge/forecast-vs-observed' },
-      { id: 'm4-discharge', label: 'Discharge Data', path: '/forecast-discharge/discharge' },
+      // { id: 'm4-discharge', label: 'Discharge Data', path: '/forecast-discharge/discharge' },
     ],
   },
-  {
-    id: 'alert-engine',
-    label: 'Alert Engine',
-    icon: 'bell',
-    children: [
-      { id: 'm6-live',     label: 'Live Alerts', path: '/alert-engine/live' },
-      { id: 'm6-advisory', label: 'Advisories', path: '/alert-engine/advisory' },
-    ],
-  },
+  // {
+  //   id: 'alert-engine',
+  //   label: 'Alert Engine',
+  //   icon: 'bell',
+  //   children: [
+  //     { id: 'm6-live',     label: 'Live Alerts', path: '/alert-engine/live' },
+  //     { id: 'm6-advisory', label: 'Advisories', path: '/alert-engine/advisory' },
+  //   ],
+  // },
   {
     id: 'flood-map',
     label: 'Flood Forecast Map',
@@ -77,7 +78,7 @@ export const MODULES = [
   },
   { 
     id: 'reservoir-anomaly', 
-    label: 'Reservoir Anomaly', 
+    label: 'Reservoir Operations ', 
     icon: 'activity',
     children: [
       { id: 'm1-live', label: 'Reservior Management', path: '/Reservoir-Anomaly-map/mgmt' },
@@ -85,7 +86,7 @@ export const MODULES = [
   },
   { id: 'public-api', label: 'Public Data API', path: '/public-data-api', icon: 'terminal' },
   { id: 'portal', label: 'Community Portal', path: '/community-portal', icon: 'users' },
-  { id: 'hydromet', label: 'Hydromet Analysis', path: '/hydromet-analysis', icon: 'cloud' },
+  // { id: 'hydromet', label: 'Hydromet Analysis', path: '/hydromet-analysis', icon: 'cloud' },
   { id: 'ai-assistant', label: 'AI Assistant', path: '/ai-assistant', icon: 'cpu' },
   { id: 'reports', label: 'Reports & Archive', path: '/reports-archive', icon: 'file' },
 ]

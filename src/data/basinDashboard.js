@@ -597,3 +597,76 @@ export const BASINS = [
   },
   { id: "gin", name: "Gin Ganga Basin", area: 932, gauges: 4, reservoirs: 1 },
 ];
+
+
+
+// ─── Sub-basin boundaries (dummy) ─────────────────────────────────────────────
+export const SUBBASIN_DATA = [
+  { id: 'sb1', name: 'Upper Kalu',      basin: 'Kalu',     lat: 6.70, lng: 80.25, areaKm2: 1120 },
+  { id: 'sb2', name: 'Lower Kalu',      basin: 'Kalu',     lat: 6.45, lng: 80.05, areaKm2: 1607 },
+  { id: 'sb3', name: 'Upper Kelani',    basin: 'Kelani',   lat: 6.95, lng: 80.35, areaKm2: 1310 },
+  { id: 'sb4', name: 'Lower Kelani',    basin: 'Kelani',   lat: 6.90, lng: 79.95, areaKm2: 982  },
+  { id: 'sb5', name: 'Upper Mahaweli',  basin: 'Mahaweli', lat: 7.10, lng: 80.70, areaKm2: 3210 },
+  { id: 'sb6', name: 'Middle Mahaweli', basin: 'Mahaweli', lat: 7.80, lng: 81.00, areaKm2: 4550 },
+  { id: 'sb7', name: 'Upper Nilwala',   basin: 'Nilwala',  lat: 6.05, lng: 80.55, areaKm2: 520  },
+  { id: 'sb8', name: 'Upper Walawe',    basin: 'Walawe',   lat: 6.45, lng: 80.85, areaKm2: 1330 },
+]
+
+// ─── Flood extent zones (dummy) ────────────────────────────────────────────────
+export const FLOOD_EXTENT_DATA = [
+  { id: 'fe1', name: 'Millakanda Floodplain', lat: 6.533, lng: 80.155, radiusKm: 6.5, severity: 'MAJOR_FLOOD', basin: 'Kalu' },
+  { id: 'fe2', name: 'Embilipitiya Lowlands',  lat: 6.333, lng: 80.870, radiusKm: 8.2, severity: 'MAJOR_FLOOD', basin: 'Walawe' },
+  { id: 'fe3', name: 'Pitabeddara Banks',      lat: 5.983, lng: 80.555, radiusKm: 3.8, severity: 'MINOR_FLOOD', basin: 'Nilwala' },
+  { id: 'fe4', name: 'Hanwella Fringe',        lat: 6.902, lng: 80.100, radiusKm: 2.4, severity: 'ALERT',       basin: 'Kelani' },
+]
+
+// ─── Weather radar reflectivity cells (dummy) ─────────────────────────────────
+export const RADAR_DATA = [
+  { id: 'rd1', lat: 6.70, lng: 80.30, dbz: 45, label: 'Heavy Cell' },
+  { id: 'rd2', lat: 6.35, lng: 80.75, dbz: 38, label: 'Moderate Cell' },
+  { id: 'rd3', lat: 7.10, lng: 80.65, dbz: 22, label: 'Light Cell' },
+  { id: 'rd4', lat: 6.95, lng: 80.10, dbz: 51, label: 'Severe Cell' },
+  { id: 'rd5', lat: 5.98, lng: 80.55, dbz: 30, label: 'Moderate Cell' },
+]
+
+// ─── Wind vectors (dummy) ──────────────────────────────────────────────────────
+export const WIND_DATA = [
+  { id: 'w1', lat: 6.80, lng: 80.20, speed: 18, dirDeg: 220 },
+  { id: 'w2', lat: 7.30, lng: 80.80, speed: 12, dirDeg: 190 },
+  { id: 'w3', lat: 6.20, lng: 80.60, speed: 24, dirDeg: 250 },
+  { id: 'w4', lat: 7.00, lng: 81.10, speed: 9,  dirDeg: 160 },
+  { id: 'w5', lat: 6.55, lng: 79.95, speed: 15, dirDeg: 210 },
+]
+
+// ─── Temperature readings (dummy) ──────────────────────────────────────────────
+export const TEMP_DATA = [
+  { id: 't1', lat: 6.90, lng: 79.95, tempC: 31 },
+  { id: 't2', lat: 6.70, lng: 80.60, tempC: 27 },
+  { id: 't3', lat: 7.30, lng: 80.65, tempC: 24 },
+  { id: 't4', lat: 6.10, lng: 80.20, tempC: 29 },
+  { id: 't5', lat: 7.90, lng: 81.00, tempC: 33 },
+]
+
+// ─── Humidity readings (dummy) ─────────────────────────────────────────────────
+export const HUMIDITY_DATA = [
+  { id: 'h1', lat: 6.85, lng: 79.98, pct: 88 },
+  { id: 'h2', lat: 6.60, lng: 80.55, pct: 76 },
+  { id: 'h3', lat: 7.25, lng: 80.70, pct: 65 },
+  { id: 'h4', lat: 6.05, lng: 80.15, pct: 82 },
+  { id: 'h5', lat: 7.85, lng: 80.95, pct: 58 },
+]
+
+// ─── Cyclone track (dummy) ─────────────────────────────────────────────────────
+export const CYCLONE_TRACK = [
+  { id: 'c1', lat: 5.20, lng: 82.50, category: 'Depression',            timestamp: '2026-07-28T00:00:00Z' },
+  { id: 'c2', lat: 5.80, lng: 81.90, category: 'Deep Depression',       timestamp: '2026-07-28T12:00:00Z' },
+  { id: 'c3', lat: 6.40, lng: 81.30, category: 'Cyclonic Storm',        timestamp: '2026-07-29T00:00:00Z' },
+  { id: 'c4', lat: 7.10, lng: 80.60, category: 'Severe Cyclonic Storm', timestamp: '2026-07-29T12:00:00Z' },
+]
+
+export const CYCLONE_COLORS = {
+  'Depression': '#a3e635',
+  'Deep Depression': '#facc15',
+  'Cyclonic Storm': '#f97316',
+  'Severe Cyclonic Storm': '#dc2626',
+}

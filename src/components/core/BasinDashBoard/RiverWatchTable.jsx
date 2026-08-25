@@ -50,8 +50,8 @@ const RiverWatchTable = memo(({ filterBasin, selGauge, setSelGauge }) => {
                 "Current Level",
                 "Warning Threshold",
                 "Danger Threshold",
-                "Upstream Spill",
-                "Downstream Spill",
+                "Upstream Level",
+                "Downstream Level",
                 "Operational Status",
               ].map((h) => (
                 <TableHead

@@ -1,6 +1,10 @@
 import { memo, useMemo } from "react";
 import { RECENT_ALERTS } from "@/data/basinDashboard";
-import { getStatusDot, getStatusClasses } from "@/utils/dashboardHelpers";
+import { 
+  getStatusDot, 
+  getStatusClasses, 
+  getStatusCardClasses 
+} from "@/utils/dashboardHelpers";
 import { Bell, Clock, ArrowUpRight, ShieldCheck } from "lucide-react";
 
 const RecentAlerts = memo(({ filterBasin }) => {
@@ -10,7 +14,7 @@ const RecentAlerts = memo(({ filterBasin }) => {
 
   return (
     <div className="w-full max-w-full bg-white rounded-2xl shadow-sm shadow-slate-200/40 border border-slate-100/90 overflow-hidden flex flex-col h-full min-h-[340px]">
-      {/* Premium Analytics Header Strip */}
+      {/* Header */}
       <div className="px-5 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/30 shrink-0 select-none">
         <span className="text-sm font-black text-slate-900 tracking-tight flex items-center gap-2">
           <Bell className="w-4 h-4 text-blue-500 stroke-[2.2]" />
@@ -25,21 +29,25 @@ const RecentAlerts = memo(({ filterBasin }) => {
         </button>
       </div>
 
-      {/* Main Timeline Workspace Viewport */}
+      {/* Timeline Viewport */}
       <div className="flex-1 overflow-y-auto px-4 py-3 scrollbar-thin">
         {filteredAlerts.length > 0 ? (
           <div className="relative border-l-2 border-slate-100 ml-2.5 pl-5 space-y-4 py-1.5">
             {filteredAlerts.map((a, i) => (
               <div
                 key={i}
-                className="relative group flex flex-col gap-1.5 p-3 rounded-xl bg-slate-50/50 hover:bg-white border border-transparent hover:border-slate-100 hover:shadow-sm transition-all duration-200"
+                className={`relative group flex flex-col gap-1.5 p-3 rounded-xl border shadow-2xs transition-all duration-200 ${getStatusCardClasses(
+                  a.status
+                )}`}
               >
-                {/* Timeline Connector Bullet Anchor */}
+                {/* Connector Bullet */}
                 <div
-                  className={`absolute -left-[26px] top-4.5 w-2.5 h-2.5 rounded-full ring-4 ring-white shadow-sm transition-transform group-hover:scale-110 duration-150 ${getStatusDot(a.status)}`}
+                  className={`absolute -left-[26px] top-4.5 w-2.5 h-2.5 rounded-full ring-4 ring-white shadow-xs transition-transform group-hover:scale-110 duration-150 ${getStatusDot(
+                    a.status
+                  )}`}
                 />
 
-                {/* Gauge Station Title Header */}
+                {/* Title */}
                 <div className="text-xs font-black text-slate-900 truncate tracking-tight pr-2">
                   {a.gauge}
                 </div>
@@ -47,14 +55,14 @@ const RecentAlerts = memo(({ filterBasin }) => {
                 {/* Telemetry Status Row */}
                 <div className="flex items-center justify-between gap-4 mt-0.5">
                   <span
-                    className={`text-[11px] font-bold px-2 py-0.5 rounded-lg border shadow-xs tracking-wide truncate ${getStatusClasses(
-                      a.status,
+                    className={`text-[11px] font-bold px-2 py-0.5 rounded-lg border shadow-2xs tracking-wide truncate ${getStatusCardClasses(
+                      a.level
                     )}`}
                   >
                     {a.level}
                   </span>
 
-                  <span className="text-[11px] text-slate-400 font-mono font-bold tracking-wide flex items-center gap-1 shrink-0 select-none">
+                  <span className="text-[11px] text-slate-500 font-mono font-bold tracking-wide flex items-center gap-1 shrink-0 select-none">
                     <Clock className="w-3 h-3 text-slate-400 stroke-[2.2]" />
                     {a.time}
                   </span>

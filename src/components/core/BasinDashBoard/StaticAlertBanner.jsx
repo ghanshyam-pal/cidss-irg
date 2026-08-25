@@ -57,7 +57,7 @@ const StaticAlertBanner = memo(() => {
                 </span>
                 <span className="tracking-wide text-slate-900">
                   <strong className="text-blue-950 font-black">
-                    Meteo Dept:
+                    Met Dept:
                   </strong>{" "}
                   Heavy rainfall &gt; 100mm expected in SW catchments.
                 </span>

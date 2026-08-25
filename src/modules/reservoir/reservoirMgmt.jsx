@@ -96,7 +96,7 @@ function LiveStorage({ selectedId, setSelectedId }) {
             <InfoRow k="Current release" v={`${r.currentRelease} m³/s`}/>
             <InfoRow k="Min release (env. flow)" v={`${r.minRelease} m³/s`}/>
             <InfoRow k="Max safe downstream release" v={`${r.maxSafeRelease} m³/s`}/>
-            <InfoRow k="Storage balance" v={<span style={{ color: r.currentInflow>r.currentRelease?'#dc2626':'#16a34a',fontWeight:700 }}>{r.currentInflow>r.currentRelease?`+${r.currentInflow-r.currentRelease} m³/s (filling)`:`${r.currentInflow-r.currentRelease} m³/s (drawing)`}</span>}/>
+            <InfoRow k="Net inflow" v={<span style={{ color: r.currentInflow>r.currentRelease?'#dc2626':'#16a34a',fontWeight:700 }}>{r.currentInflow>r.currentRelease?`+${r.currentInflow-r.currentRelease} m³/s (filling)`:`${r.currentInflow-r.currentRelease} m³/s (drawing)`}</span>}/>
           </Panel>
         </div>
       )}
